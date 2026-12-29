@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarMatrix Pro | سولار ماتريكس برو</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #e65100;
+      --primary-soft: rgba(230, 81, 0, 0.12);
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.12);
+      --danger: #b91c1c;
+      --danger-bg: rgba(185, 28, 28, 0.12);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #ff9800;
+      --primary-soft: rgba(255, 152, 0, 0.16);
+      --border: #334155;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffb300;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+    .nav-tabs {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 20px auto 48px;
+      padding: 0 18px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .fault-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .code-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .sev-critical { background: #dc2626; }
+    .sev-high { background: #ea580c; }
+    .sev-medium { background: #d97706; }
+
+    .brand-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .info-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .info-label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .result-box {
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .result-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+    .result-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+    .result-info { background: var(--primary-soft); color: var(--text); border: 1px solid var(--primary); }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .chips, .search-box, .top-actions { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand-title">
+        <div class="logo-badge">☀️</div>
+        <div>
+          <div id="appTitle">سولار ماتريكس برو</div>
+          <div id="appSubtitle" style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">
+            المرجع الهندسي الشامل للطاقة الشمسية (يعمل أوفلاين)
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" onclick="window.print()" id="printBtn">🖨️ طباعة تقرير</button>
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+        <button class="btn btn-primary" onclick="toggleLang()" id="langBtn">EN</button>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('faults', this)" id="tabFaults">🔍 الأعطال والبحث</button>
+      <button class="tab-btn" onclick="switchTab('brands', this)" id="tabBrands">🏭 موسوعة الشركات</button>
+      <button class="tab-btn" onclick="switchTab('calc', this)" id="tabCalc">🧮 الحاسبات الهندسية</button>
+      <button class="tab-btn" onclick="switchTab('bms', this)" id="tabBms">🔋 بطاريات الليثيوم BMS</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: FAULTS -->
+    <section id="view-faults">
+      <input type="text" id="faultSearch" class="search-box" oninput="renderFaults()"
+        placeholder="ابحث برمز العطل (مثل F24، 09، 1041) أو اسم الشركة..." />
+      <div class="chips" id="brandChips"></div>
+      <div class="grid" id="faultsGrid"></div>
+    </section>
+
+    <!-- TAB 2: BRANDS -->
+    <section id="view-brands" class="hidden">
+      <div class="grid" id="brandsGrid"></div>
+    </section>
+
+    <!-- TAB 3: CALCULATORS -->
+    <section id="view-calc" class="hidden">
+      <div class="grid">
+        <!-- Cold Voc -->
+        <div class="card">
+          <h3 id="c1Title" style="margin-top:0;">❄️ 1. حماية الـ MPPT من جهد الشتاء (Cold Voc)</h3>
+          <div class="form-grid">
+            <div class="field"><label id="lVoc">Voc للوح (V)</label><input type="number" id="inVoc" value="49.5" step="0.1" oninput="calcAll()"></div>
+            <div class="field"><label id="lPanels">عدد الألواح توالي</label><input type="number" id="inPanels" value="9" oninput="calcAll()"></div>
+            <div class="field"><label id="lMinT">أدنى حرارة (°C)</label><input type="number" id="inMinT" value="0" oninput="calcAll()"></div>
+            <div class="field"><label id="lMaxMppt">أقصى جهد للإنفرتر (V)</label><input type="number" id="inMaxMppt" value="450" oninput="calcAll()"></div>
+          </div>
+          <div id="outColdVoc" class="result-box"></div>
+        </div>
+
+        <!-- Cable Sizing -->
+        <div class="card">
+          <h3 id="c2Title" style="margin-top:0;">🔌 2. حاسبة مقطع الكابل وهبوط الجهد</h3>
+          <div class="form-grid">
+            <div class="field"><label id="lSysV">جهد النظام (V)</label><input type="number" id="inSysV" value="48" oninput="calcAll()"></div>
+            <div class="field"><label id="lAmps">التيار (A)</label><input type="number" id="inAmps" value="60" oninput="calcAll()"></div>
+            <div class="field"><label id="lLen">المسافة ذهاباً (m)</label><input type="number" id="inLen" value="10" oninput="calcAll()"></div>
+            <div class="field"><label id="lDrop">أقصى هبوط (%)</label><input type="number" id="inDrop" value="2" step="0.5" oninput="calcAll()"></div>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label id="lMat">نوع الموصل</label>
+            <select id="inMat" onchange="calcAll()">
+              <option value="cu">نحاس (Copper)</option>
+              <option value="al">ألمنيوم (Aluminum)</option>
+            </select>
+          </div>
+          <div id="outCable" class="result-box result-info"></div>
+        </div>
+
+        <!-- System Sizing -->
+        <div class="card">
+          <h3 id="c3Title" style="margin-top:0;">🔋 3. تحجيم الألواح والبطاريات</h3>
+          <div class="form-grid">
+            <div class="field"><label id="lKwh">الاستهلاك اليومي (kWh)</label><input type="number" id="inKwh" value="12" step="0.5" oninput="calcAll()"></div>
+            <div class="field"><label id="lSun">ساعات التشميس</label><input type="number" id="inSun" value="5.5" step="0.5" oninput="calcAll()"></div>
+            <div class="field"><label id="lPWatt">قدرة اللوح (W)</label><input type="number" id="inPWatt" value="550" oninput="calcAll()"></div>
+            <div class="field"><label id="lBKwh">سعة البطارية (kWh)</label><input type="number" id="inBKwh" value="5.12" step="0.1" oninput="calcAll()"></div>
+          </div>
+          <div id="outSystem" class="result-box result-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BMS -->
+    <section id="view-bms" class="hidden">
+      <input type="text" id="bmsSearch" class="search-box" style="margin-bottom:16px;" oninput="renderBms()"
+        placeholder="ابحث باسم البطارية أو الإنفرتر (Pylontech, Dyness, Deye, Voltronic...)" />
+      <div class="grid" id="bmsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const SOLAR_DB = {
+      brands: [
+        {
+          id: "deye", nameAr: "دايا (Deye)", nameEn: "Deye", origin: "الصين (Ningbo Deye)",
+          specialtyAr: "عواكس هجينة (Hybrid LV/HV)، أوف جريد، وميكرو إنفرتر",
+          specialtyEn: "Hybrid LV/HV Inverters, Off-Grid & Microinverters",
+          featuresAr: ["ربط على التوازي حتى 16 جهازاً مع دعم 3 فاز", "منفذ ذكي (Smart Load) للمولد والأحمال الثقيلة", "دعم بطاريات الليثيوم 48V والجهد العالي HV", "تحويل سريع جداً (4ms) وحماية IP65"],
+          featuresEn: ["Parallel up to 16 units with 3-phase support", "Smart Load / Aux port for generator control", "48V LV & HV Lithium BMS via CAN/RS485", "4ms transfer time & IP65 enclosure"],
+          faults: [
+            { code: "F13", severity: "medium", titleAr: "تغير وضع الشبكة / تيار زائد", titleEn: "Working Mode Change / Grid Overcurrent", causeAr: "فقدان مفاجئ في الشبكة أو تذبذب عالٍ في الجهد.", causeEn: "Sudden grid loss or severe voltage fluctuation.", fieldFixAr: "فحص قاطع الشبكة وتثبيت إعدادات Grid Settings ثم إعادة التشغيل.", fieldFixEn: "Check AC breaker, verify Grid Standard limits, and restart.", boardRepairAr: "فحص ريليهات التزامن (Grid Relays) وحساس التيار (CT/Hall Sensor)." },
+            { code: "F18", severity: "high", titleAr: "زيادة تيار الخرج المتناوب", titleEn: "AC Overcurrent Fault", causeAr: "حمل زائد مفاجئ أو قصر (Short) في خط المنزل.", causeEn: "Sudden overload or short circuit on AC output.", fieldFixAr: "افصل قواطع الأحمال وأعد التشغيل. إذا عمل طبيعياً فالخلل في أحمال المنزل.", fieldFixEn: "Disconnect all AC loads and restart to isolate house wiring.", boardRepairAr: "فحص ترانزستورات جسر الخرج (IGBTs)، مقاومات البوابة، وحساس التيار." },
+            { code: "F24", severity: "high", titleAr: "انخفاض مقاومة عزل الألواح", titleEn: "DC Insulation Resistance Low", causeAr: "تسرب كهربائي من أسلاك الألواح للأرضي بسبب الرطوبة.", causeEn: "DC leakage from PV strings to ground due to moisture.", fieldFixAr: "افصل السلاسل وقس العزل بالميجر (Megger) وراجع وصلات MC4.", fieldFixEn: "Isolate PV strings, test with a Megger, and check MC4 connectors.", boardRepairAr: "فحص دائرة قياس العزل (ISO Resistors) ومكثفات Y-Caps." },
+            { code: "F56", severity: "high", titleAr: "انخفاض جهد باص الـ DC", titleEn: "DC Busbar Voltage Low", causeAr: "ضعف البطارية مع حمل ثقيل أو فشل دائرة الـ Boost.", causeEn: "Weak battery under load or DC-DC boost failure.", fieldFixAr: "تأكد من جهد البطارية وإحكام الكابلات ومنصهر الـ DC.", fieldFixEn: "Check battery voltage, tighten lugs, and verify DC fuse.", boardRepairAr: "فحص مكثفات DC Bus (450V) وترانزستورات الـ Boost ودرايفر النبضات." },
+            { code: "F64", severity: "medium", titleAr: "ارتفاع حرارة مشتت الـ IGBT", titleEn: "IGBT Heat Sink High Temp", causeAr: "توقف مراوح التبريد أو انسداد مجاري الهواء بالغبار.", causeEn: "Cooling fan failure or clogged air ducts.", fieldFixAr: "نظف المراوح ومشتت الحرارة واترك مسافة 50 سم للتهوية.", fieldFixEn: "Clean cooling fans/heatsink and ensure 50cm clearance.", boardRepairAr: "فحص حساس الحرارة (NTC) ودائرة تغذية المراوح (12V/24V)." }
+          ]
+        },
+        {
+          id: "growatt", nameAr: "قيرواط / جروات (Growatt)", nameEn: "Growatt", origin: "الصين (Shenzhen Growatt)",
+          specialtyAr: "عواكس أوف جريد (SPF)، أون جريد (MIN/MAC)، وهجينة (SPH)",
+          specialtyEn: "Off-Grid (SPF), On-Grid (MIN/MAC) & Hybrid (SPH)",
+          featuresAr: ["انتشار واسع وتوفر قطع الغيار", "دعم جهد ألواح مرتفع حتى 450V-500V", "توافق ممتاز مع بطاريات الليثيوم والرصاص", "مراقبة سحابية عبر ShinePhone"],
+          featuresEn: ["Wide global availability & spare parts", "High PV MPPT input up to 450V-500V", "Lithium, AGM & Gel compatibility", "Cloud monitoring via ShinePhone"],
+          faults: [
+            { code: "Error 04", severity: "medium", titleAr: "انخفاض جهد البطارية", titleEn: "Battery Voltage Low", causeAr: "تفريغ البطارية تحت حد القطع أو خلل في دائرة القياس.", causeEn: "Battery discharged or sensing circuit fault.", fieldFixAr: "قس جهد البطارية بالملتيميتر؛ إن كان طبيعياً فالمشكلة داخلية.", fieldFixEn: "Measure battery voltage; if normal, internal sensing failed.", boardRepairAr: "فحص مقاومات مقسم الجهد في دائرة استشعار البطارية." },
+            { code: "Error 08", severity: "high", titleAr: "ارتفاع جهد الباص الداخلي", titleEn: "Bus Voltage Too High", causeAr: "ارتداد طاقة من أحمال حثية أو خلل تنظيم DC-DC.", causeEn: "Inductive surge or DC-DC regulation failure.", fieldFixAr: "افصل الألواح والبطارية 5 دقائق وأعد التشغيل بدون أحمال.", fieldFixEn: "Isolate PV/battery for 5 mins and restart with no load.", boardRepairAr: "فحص MOSFETs الـ DC-DC ودائرة PWM (SG3525 / TL494)." },
+            { code: "Error 09", severity: "critical", titleAr: "فشل الشحن التدريجي للباص", titleEn: "Bus Soft Start Failed", causeAr: "قصر في مرحلة الـ IGBT أو تلف دائرة الـ Soft Start.", causeEn: "Short in IGBT bridge or soft-start failure.", fieldFixAr: "افصل الأحمال وجرب إعادة التشغيل مرة واحدة فقط.", fieldFixEn: "Disconnect loads and try one restart; if it recurs, stop.", boardRepairAr: "فحص شورت IGBTs واستبدال درايفرات A3120/TLP250 ومقاومات البوابة." },
+            { code: "Error 203", severity: "high", titleAr: "عطل عزل الألواح", titleEn: "PV Isolation Low", causeAr: "تسرب أرضي في كابلات الألواح خاصة مع الأمطار.", causeEn: "Ground leakage on PV DC strings in damp weather.", fieldFixAr: "افصل السلاسل وافحص الكابلات وفيش MC4 من الرطوبة.", fieldFixEn: "Disconnect strings and inspect cables/MC4 for water ingress.", boardRepairAr: "فحص مقاومات قياس العزل ودائرة RCMU." }
+          ]
+        },
+        {
+          id: "voltronic", nameAr: "فولترونك (Voltronic / Axpert)", nameEn: "Voltronic Power (Axpert / Must)", origin: "تايوان (Voltronic Power)",
+          specialtyAr: "عواكس أوف جريد اقتصادية (Axpert VM, King, MAX, MKS)",
+          specialtyEn: "Off-Grid Inverters (Axpert VM, King, MAX, MKS)",
+          featuresAr: ["أشهر معمارية أجهزة مستقلة في العالم", "تحويل صفري (Zero Transfer Time) في فئة King", "سهولة الصيانة وتوفر المخططات وقطع الغيار", "العمل بدون بطارية في VM III و MAX"],
+          featuresEn: ["Most widespread off-grid OEM architecture", "Zero transfer time in Axpert King", "Highly repairable with widely available parts", "Batteryless operation on VM III & MAX"],
+          faults: [
+            { code: "Fault 09", severity: "critical", titleAr: "فشل إقلاع الباص (Bus Soft Start)", titleEn: "Bus Soft Start Failed", causeAr: "احتراق ترانزستورات الـ IGBT أو موسفتات الرفع.", causeEn: "Blown output IGBTs or DC-DC MOSFETs.", fieldFixAr: "أوقف الجهاز فوراً ولا تكرر التشغيل حتى لا تحترق مسارات البوردة.", fieldFixEn: "Power off immediately to prevent PCB trace damage.", boardRepairAr: "قياس IGBTs (40N60 / 40T65)، تغيير TLP250/A3120 ومقاومات 10-22Ω." },
+            { code: "Fault 51", severity: "high", titleAr: "تيار زائد أو صدمة حمل", titleEn: "Over Current or Surge", causeAr: "تيار إقلاع عالٍ للمحركات أو تلف حساس التيار.", causeEn: "High inductive surge or faulty current sensor.", fieldFixAr: "افصل الأحمال الثقيلة (مكيفات/مضخات) وأعد التشغيل.", fieldFixEn: "Disconnect heavy inductive loads and restart.", boardRepairAr: "فحص محول التيار (CT) وLM358/TL074 وموسفتات الجسر." },
+            { code: "Fault 52", severity: "high", titleAr: "جهد الباص منخفض جداً", titleEn: "Bus Voltage Too Low", causeAr: "عطل في قسم رفع الجهد من البطارية (48V إلى 400V).", causeEn: "Failure in battery DC-DC step-up stage.", fieldFixAr: "تأكد من سلامة البطاريات وعدم هبوط جهدها أثناء الإقلاع.", fieldFixEn: "Verify battery health under startup load.", boardRepairAr: "فحص موسفتات IRFB4110/IRFB4310 ودرايفر SG3525." },
+            { code: "Fault 58", severity: "medium", titleAr: "انخفاض جهد الخرج", titleEn: "Output Voltage Too Low", causeAr: "حمل زائد أو تلف مكثفات الفلتر أو ريليه الخرج.", causeEn: "Overload, degraded filter caps, or output relay.", fieldFixAr: "خفف الأحمال وقس جهد الخرج بالملتيميتر.", fieldFixEn: "Reduce loads and measure AC output voltage.", boardRepairAr: "فحص مكثفات الفلتر على مخرج AC وريليهات Bypass." }
+          ]
+        },
+        {
+          id: "solis", nameAr: "سوليس (Solis - Ginlong)", nameEn: "Solis (Ginlong)", origin: "الصين (Ginlong Technologies)",
+          specialtyAr: "عواكس أون جريد، هجينة S5/S6، ومضخات الري الشمسية",
+          specialtyEn: "On-Grid, Hybrid S5/S6 & Solar Pumping",
+          featuresAr: ["كفاءة تحويل عالية >98.5%", "حماية ذكية ضد الشرارة الكهربائية (AFCI)", "دعم ممتاز لمضخات المياه الزراعية VFD", "حماية IP66 ضد الغبار والأمطار"],
+          featuresEn: ["High efficiency >98.5%", "Built-in AFCI DC arc-fault protection", "Dedicated solar water pumping VFD series", "IP66 dust & heavy rain protection"],
+          faults: [
+            { code: "1010 / OV-G-V01", severity: "medium", titleAr: "ارتفاع جهد الشبكة الكهربائية", titleEn: "Grid Over Voltage", causeAr: "جهد الشبكة أعلى من الحد المسموح به في الإعدادات.", causeEn: "Utility grid voltage exceeds upper trip limit.", fieldFixAr: "قس جهد الشبكة وعدّل حدود Grid Code بما يناسب منطقتك.", fieldFixEn: "Measure grid voltage and adjust Grid Code limits.", boardRepairAr: "فحص مقاومات استشعار جهد الشبكة." },
+            { code: "1015 / NO-GRID", severity: "medium", titleAr: "عدم اكتشاف الشبكة", titleEn: "No Grid Detected", causeAr: "انقطاع الشبكة أو فصل قاطع AC أو رخاوة النيوترال.", causeEn: "Utility outage, tripped breaker, or loose Neutral.", fieldFixAr: "تأكد من قاطع الـ AC وإحكام ربط سلك النيوترال (N).", fieldFixEn: "Check AC breaker and tighten Neutral terminal.", boardRepairAr: "فحص فيوزات مدخل AC وريليهات التوصيل." },
+            { code: "1041 / ARC-FAULT", severity: "critical", titleAr: "اكتشاف شرارة DC في الألواح", titleEn: "Detected DC Arc in PV Circuit", causeAr: "توصيل مرتخٍ في فيش MC4 أو علبة التجميع.", causeEn: "Loose MC4 connector or combiner terminal.", fieldFixAr: "افصل الـ DC فوراً وتفقد جميع فيش MC4 وقواطع الـ DC.", fieldFixEn: "Shut down DC isolator and inspect all MC4 connectors.", boardRepairAr: "فحص ملف حساس الـ AFCI إذا استمر الإنذار." }
+          ]
+        },
+        {
+          id: "huawei", nameAr: "هواوي (Huawei SUN2000)", nameEn: "Huawei FusionSolar", origin: "الصين (Huawei Digital Power)",
+          specialtyAr: "عواكس أون جريد تجارية وسكنية وأنظمة LUNA2000",
+          specialtyEn: "Commercial/Residential On-Grid & LUNA2000",
+          featuresAr: ["تبريد طبيعي بدون مراوح خارجية في الموديلات السكنية", "تشخيص ذكي للمنحنيات Smart I-V Curve", "أمان عالٍ مع خاصية الإطفاء السريع Rapid Shutdown"],
+          featuresEn: ["Fanless natural convection cooling", "Smart I-V Curve diagnosis & AI AFCI", "Module-level Rapid Shutdown safety"],
+          faults: [
+            { code: "2002 / 2011", severity: "critical", titleAr: "عطل قوس كهربائي DC أو جهد مرتفع", titleEn: "DC Arc Fault / High String Voltage", causeAr: "تلامس ضعيف في MC4 أو تجاوز جهد السلسلة للحد الأقصى.", causeEn: "Loose MC4 or string Voc exceeded maximum.", fieldFixAr: "افحص السلاسل وتأكد من حدود 1000V/1100V وراجع MC4.", fieldFixEn: "Check string Voc limits and inspect all DC connectors.", boardRepairAr: "فحص عبر تطبيق FusionSolar Commissioning." }
+          ]
+        },
+        {
+          id: "victron", nameAr: "فيكترون إنرجي (Victron Energy)", nameEn: "Victron Energy", origin: "هولندا (Netherlands)",
+          specialtyAr: "أنظمة أوف جريد احترافية، بحرية، ومشاريع صناعية",
+          specialtyEn: "Heavy-Duty Off-Grid, Marine & Industrial",
+          featuresAr: ["محولات نحاسية حديدية (Toroidal) تتحمل تيارات الإقلاع العالية", "مرونة برمجية كاملة عبر Cerbo GX ومراقبة VRM", "عمر افتراضي طويل جداً في الظروف القاسية"],
+          featuresEn: ["Heavy toroidal transformer for extreme surge loads", "Full integration via Cerbo GX & VRM Portal", "Exceptional longevity in harsh environments"],
+          faults: [
+            { code: "VE.Bus Error 3/11", severity: "high", titleAr: "فقدان الاتصال بالتوازي", titleEn: "Parallel Sync / VE.Bus Error", causeAr: "تلف كابل UTP أو اختلاف الفيرموير بين الأجهزة.", causeEn: "Damaged UTP cable or firmware mismatch.", fieldFixAr: "استبدل كابلات VE.Bus وطابق الفيرموير عبر VEConfigure.", fieldFixEn: "Replace VE.Bus cables and match firmware via VEConfigure.", boardRepairAr: "فحص منفذ RJ45 ومقاومات الحماية." }
+          ]
+        }
+      ],
+      bmsPinouts: [
+        { batteryBrand: "Pylontech (US2000C / US3000C / US5000)", inverterBrand: "Deye (SUN-SG04 / SG01)", protocol: "CAN Bus (500 kbps)", inverterSetting: "Lithium Mode: 00 (Pylontech CAN)", cableType: "Standard Straight Cat5e/Cat6 (T568B)", pinMapping: "Pin 4 (Blue) -> CAN-H | Pin 5 (Blue-White) -> CAN-L | Pin 2 -> GND", dipSwitch: "Master: Switch 1 = ON (أو الكل OFF حسب الإصدار)", notesAr: "استخدم منفذ CAN في البطارية ومنفذ BMS في إنفرتر دايا." },
+        { batteryBrand: "Pylontech (US2000C / US3000C / US5000)", inverterBrand: "Growatt (SPF 5000 ES)", protocol: "CAN Bus أو RS485", inverterSetting: "Program 05 = LI | Program 36 = L52 (CAN) أو L02 (RS485)", cableType: "Straight Cat5e/Cat6", pinMapping: "CAN: Pin 4->H, Pin 5->L | RS485: Pin 7->A, Pin 8->B", dipSwitch: "All DIP OFF للتعنوين التلقائي في US3000C", notesAr: "يفضل استخدام CAN (L52) لاستقرار قراءة نسبة الشحن SoC." },
+        { batteryBrand: "Pylontech (US3000C / US5000)", inverterBrand: "Voltronic / Axpert (King / MAX / VM III)", protocol: "RS485 (PYL)", inverterSetting: "Battery Type (05) = PYL", cableType: "Custom Crossover Cable (كابل معدل)", pinMapping: "Battery Pin 7 (B) -> Inverter Pin 3 | Battery Pin 8 (A) -> Inverter Pin 5", dipSwitch: "Switch 1 = ON (9600 bps) إذا طُلب RS485", notesAr: "تحذير: كابل الشبكة العادي لا يعمل مع فولترونك! يجب كبس 3 و 5 بالإنفرتر مع 7 و 8 بالبطارية." },
+        { batteryBrand: "Dyness (B4850 / A48100 / Powerbox)", inverterBrand: "Deye / Solis Hybrid", protocol: "CAN Bus (500 kbps)", inverterSetting: "Deye: Mode 00 | Solis: PYLON / DYNESS CAN", cableType: "Straight Cat5e/Cat6", pinMapping: "Pin 4 -> CAN-H | Pin 5 -> CAN-L", dipSwitch: "Master: DIP 1 & 3 ON (راجع ملصق البطارية)", notesAr: "اضغط زر التشغيل الأحمر (SW) لتفعيل الاتصال بعد ضبط المفاتيح." },
+        { batteryBrand: "Felicity Solar (LPBF / LPBA 48V)", inverterBrand: "Deye / Growatt / Voltronic", protocol: "RS485 / CAN", inverterSetting: "Deye: 00/12 | Growatt: L01/L51 | Voltronic: LIB", cableType: "Custom Pinout (حسب جدول Felicity)", pinMapping: "Pin 5 (RS485-B) & Pin 6 (RS485-A) أو Pin 4/5 للـ CAN", dipSwitch: "DIP 1 ON للوحدة الرئيسية (Master)", notesAr: "تأكد من تفعيل خيار BMS في شاشة البطارية نفسها إن وجدت." }
+      ]
+    };
+
+    let isArabic = true;
+    let selectedBrand = "all";
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent =
+        document.body.classList.contains("dark") ? "☀️" : "🌙";
+    }
+
+    function toggleLang() {
+      isArabic = !isArabic;
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.documentElement.lang = isArabic ? "ar" : "en";
+      document.getElementById("langBtn").textContent = isArabic ? "EN" : "عربي";
+      document.getElementById("appTitle").textContent = isArabic ? "سولار ماتريكس برو" : "SolarMatrix Pro";
+      document.getElementById("appSubtitle").textContent = isArabic
+        ? "المرجع الهندسي الشامل للطاقة الشمسية (يعمل أوفلاين)"
+        : "Complete Offline Solar Engineering Reference";
+      document.getElementById("printBtn").textContent = isArabic ? "🖨️ طباعة تقرير" : "🖨️ Print Report";
+      document.getElementById("tabFaults").textContent = isArabic ? "🔍 الأعطال والبحث" : "🔍 Faults & Search";
+      document.getElementById("tabBrands").textContent = isArabic ? "🏭 موسوعة الشركات" : "🏭 Brands";
+      document.getElementById("tabCalc").textContent = isArabic ? "🧮 الحاسبات الهندسية" : "🧮 Calculators";
+      document.getElementById("tabBms").textContent = isArabic ? "🔋 بطاريات الليثيوم BMS" : "🔋 Lithium BMS";
+      document.getElementById("faultSearch").placeholder = isArabic
+        ? "ابحث برمز العطل (مثل F24، 09، 1041) أو اسم الشركة..."
+        : "Search fault code (e.g. F24, 09, 1041) or brand...";
+      document.getElementById("bmsSearch").placeholder = isArabic
+        ? "ابحث باسم البطارية أو الإنفرتر (Pylontech, Dyness, Deye...)"
+        : "Search battery or inverter (Pylontech, Dyness, Deye...)";
+
+      // Calc labels
+      document.getElementById("c1Title").textContent = isArabic ? "❄️ 1. حماية الـ MPPT من جهد الشتاء (Cold Voc)" : "❄️ 1. MPPT Cold Voc String Safety";
+      document.getElementById("lVoc").textContent = isArabic ? "Voc للوح (V)" : "Panel Voc (V)";
+      document.getElementById("lPanels").textContent = isArabic ? "عدد الألواح توالي" : "Panels in Series";
+      document.getElementById("lMinT").textContent = isArabic ? "أدنى حرارة (°C)" : "Min Temp (°C)";
+      document.getElementById("lMaxMppt").textContent = isArabic ? "أقصى جهد للإنفرتر (V)" : "Max MPPT (V)";
+
+      document.getElementById("c2Title").textContent = isArabic ? "🔌 2. حاسبة مقطع الكابل وهبوط الجهد" : "🔌 2. Cable Sizing & Voltage Drop";
+      document.getElementById("lSysV").textContent = isArabic ? "جهد النظام (V)" : "System Voltage (V)";
+      document.getElementById("lAmps").textContent = isArabic ? "التيار (A)" : "Current (A)";
+      document.getElementById("lLen").textContent = isArabic ? "المسافة ذهاباً (m)" : "One-Way Length (m)";
+      document.getElementById("lDrop").textContent = isArabic ? "أقصى هبوط (%)" : "Max Drop (%)";
+      document.getElementById("lMat").textContent = isArabic ? "نوع الموصل" : "Conductor";
+
+      document.getElementById("c3Title").textContent = isArabic ? "🔋 3. تحجيم الألواح والبطاريات" : "🔋 3. PV Array & Battery Sizing";
+      document.getElementById("lKwh").textContent = isArabic ? "الاستهلاك اليومي (kWh)" : "Daily Load (kWh)";
+      document.getElementById("lSun").textContent = isArabic ? "ساعات التشميس" : "Peak Sun Hours";
+      document.getElementById("lPWatt").textContent = isArabic ? "قدرة اللوح (W)" : "Panel Watts (W)";
+      document.getElementById("lBKwh").textContent = isArabic ? "سعة البطارية (kWh)" : "Battery Unit (kWh)";
+
+      renderChips();
+      renderFaults();
+      renderBrands();
+      renderBms();
+      calcAll();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["faults", "brands", "calc", "bms"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+      });
+    }
+
+    function renderChips() {
+      const container = document.getElementById("brandChips");
+      let html = `<button class="chip ${selectedBrand === 'all' ? 'active' : ''}" onclick="setBrand('all')">${isArabic ? 'الكل' : 'All'}</button>`;
+      for (const b of SOLAR_DB.brands) {
+        html += `<button class="chip ${selectedBrand === b.id ? 'active' : ''}" onclick="setBrand('${b.id}')">${isArabic ? b.nameAr : b.nameEn}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function setBrand(id) {
+      selectedBrand = id;
+      renderChips();
+      renderFaults();
+    }
+
+    function renderFaults() {
+      const q = document.getElementById("faultSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("faultsGrid");
+      const cards = [];
+      for (const b of SOLAR_DB.brands) {
+        if (selectedBrand !== "all" && b.id !== selectedBrand) continue;
+        for (const f of b.faults) {
+          const hay = `${f.code} ${f.titleAr} ${f.titleEn} ${f.causeAr} ${b.nameAr} ${b.nameEn}`.toLowerCase();
+          if (q && !hay.includes(q)) continue;
+          cards.push(`
+            <div class="card">
+              <div class="fault-header">
+                <span class="code-badge sev-${f.severity}">${f.code}</span>
+                <span class="brand-pill">${isArabic ? b.nameAr : b.nameEn}</span>
+              </div>
+              <h3 style="margin: 6px 0 8px;">${isArabic ? f.titleAr : f.titleEn}</h3>
+              <div class="info-section">
+                <span class="info-label">${isArabic ? "السبب الفني:" : "Root Cause:"}</span>
+                ${isArabic ? f.causeAr : f.causeEn}
+              </div>
+              <div class="info-section">
+                <span class="info-label">${isArabic ? "الإصلاح الميداني:" : "Field Fix:"}</span>
+                ${isArabic ? f.fieldFixAr : f.fieldFixEn}
+              </div>
+              <div class="info-section">
+                <span class="info-label">${isArabic ? "صيانة البورد والإلكترونيات:" : "Board-Level Repair:"}</span>
+                ${f.boardRepairAr}
+              </div>
+            </div>
+          `);
+        }
+      }
+      grid.innerHTML = cards.length ? cards.join("") : `<div class="card">${isArabic ? "لا توجد نتائج مطابقة" : "No matching faults"}</div>`;
+    }
+
+    function renderBrands() {
+      const grid = document.getElementById("brandsGrid");
+      grid.innerHTML = SOLAR_DB.brands.map(b => {
+        const feats = isArabic ? b.featuresAr : b.featuresEn;
+        return `
+          <div class="card">
+            <div class="fault-header">
+              <h3 style="margin:0;">${isArabic ? b.nameAr : b.nameEn}</h3>
+              <span class="brand-pill">${b.faults.length} ${isArabic ? "أعطال" : "Faults"}</span>
+            </div>
+            <div style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">${b.origin}</div>
+            <div><strong>${isArabic ? "مجال العمل:" : "Specialty:"}</strong> ${isArabic ? b.specialtyAr : b.specialtyEn}</div>
+            <ul style="padding-inline-start:18px; margin:10px 0;">
+              ${feats.map(x => `<li>${x}</li>`).join("")}
+            </ul>
+            <button class="btn" onclick="setBrand('${b.id}'); switchTab('faults', document.getElementById('tabFaults'));">
+              ${isArabic ? "عرض أعطال الشركة ←" : "View Brand Faults →"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBms() {
+      const q = document.getElementById("bmsSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("bmsGrid");
+      const items = SOLAR_DB.bmsPinouts.filter(p =>
+        !q || `${p.batteryBrand} ${p.inverterBrand} ${p.protocol}`.toLowerCase().includes(q)
+      );
+      grid.innerHTML = items.map(p => `
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--primary);">${p.batteryBrand} ↔ ${p.inverterBrand}</h3>
+          <div class="info-section"><span class="info-label">${isArabic ? "البروتوكول:" : "Protocol:"}</span> ${p.protocol}</div>
+          <div class="info-section"><span class="info-label">${isArabic ? "إعداد الإنفرتر:" : "Inverter Setting:"}</span> ${p.inverterSetting}</div>
+          <div class="info-section"><span class="info-label">${isArabic ? "نوع الكابل:" : "Cable Type:"}</span> ${p.cableType}</div>
+          <div class="info-section"><span class="info-label">${isArabic ? "ترتيب الأطراف (RJ45 Pinout):" : "RJ45 Pinout:"}</span> ${p.pinMapping}</div>
+          <div class="info-section"><span class="info-label">${isArabic ? "مفاتيح الـ DIP:" : "DIP Switches:"}</span> ${p.dipSwitch}</div>
+          <div class="result-box result-info" style="margin-top:12px; font-size:0.86rem;">💡 ${p.notesAr}</div>
+        </div>
+      `).join("");
+    }
+
+    function calcAll() {
+      // 1. Cold Voc
+      const voc = parseFloat(document.getElementById("inVoc").value) || 49.5;
+      const nPanels = parseInt(document.getElementById("inPanels").value) || 9;
+      const minT = parseFloat(document.getElementById("inMinT").value) || 0;
+      const maxMppt = parseFloat(document.getElementById("inMaxMppt").value) || 450;
+      const coldVocPanel = voc * (1 + (-0.28 / 100) * (minT - 25));
+      const totalVoc = coldVocPanel * nPanels;
+      const maxSafe = Math.floor(maxMppt / coldVocPanel);
+      const safe = totalVoc <= maxMppt;
+      const out1 = document.getElementById("outColdVoc");
+      out1.className = "result-box " + (safe ? "result-ok" : "result-danger");
+      out1.innerHTML = isArabic
+        ? `${safe ? "✅ التصميم آمن" : "⚠️ خطر احتراق الـ MPPT!"}<br>الجهد بالبرد: ${totalVoc.toFixed(1)} V | أقصى عدد آمن: ${maxSafe} لوح`
+        : `${safe ? "✅ Safe Design" : "⚠️ MPPT Overvoltage Danger!"}<br>Cold Voc: ${totalVoc.toFixed(1)} V | Max Safe Panels: ${maxSafe}`;
+
+      // 2. Cable Sizing
+      const sysV = parseFloat(document.getElementById("inSysV").value) || 48;
+      const amps = parseFloat(document.getElementById("inAmps").value) || 60;
+      const len = parseFloat(document.getElementById("inLen").value) || 10;
+      const dropPct = parseFloat(document.getElementById("inDrop").value) || 2;
+      const rho = document.getElementById("inMat").value === "cu" ? 0.0175 : 0.0285;
+      const allowedV = sysV * (dropPct / 100);
+      const exactArea = (2 * len * amps * rho) / allowedV;
+      const std = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120];
+      const rec = std.find(s => s >= exactArea) || 120;
+      const actDropV = (2 * len * amps * rho) / rec;
+      const actDropPct = (actDropV / sysV) * 100;
+      const breaker = Math.max(Math.ceil(amps * 1.25), 10);
+      document.getElementById("outCable").innerHTML = isArabic
+        ? `المقطع القياسي: <strong>${rec} mm²</strong><br>الهبوط الفعلي: ${actDropV.toFixed(2)} V (${actDropPct.toFixed(2)}%)<br>القاطع المقترح: ${breaker} A`
+        : `Recommended Cable: <strong>${rec} mm²</strong><br>Actual Drop: ${actDropV.toFixed(2)} V (${actDropPct.toFixed(2)}%)<br>Recommended Breaker: ${breaker} A`;
+
+      // 3. System Sizing
+      const kwh = parseFloat(document.getElementById("inKwh").value) || 12;
+      const sun = parseFloat(document.getElementById("inSun").value) || 5.5;
+      const pw = parseFloat(document.getElementById("inPWatt").value) || 550;
+      const bkwh = parseFloat(document.getElementById("inBKwh").value) || 5.12;
+      const reqW = (kwh * 1000) / (sun * 0.8);
+      const cntP = Math.ceil(reqW / pw);
+      const reqB = kwh / 0.8;
+      const cntB = Math.ceil(reqB / bkwh);
+      document.getElementById("outSystem").innerHTML = isArabic
+        ? `القدرة المطلوبة: ${(reqW / 1000).toFixed(2)} kWp (<strong>${cntP} لوح</strong>)<br>التخزين المطلوب (80% DoD): ${reqB.toFixed(2)} kWh (<strong>${cntB} بطارية</strong>)`
+        : `Required Array: ${(reqW / 1000).toFixed(2)} kWp (<strong>${cntP} panels</strong>)<br>Required Storage (80% DoD): ${reqB.toFixed(2)} kWh (<strong>${cntB} batteries</strong>)`;
+    }
+
+    renderChips();
+    renderFaults();
+    renderBrands();
+    renderBms();
+    calcAll();
+  </script>
+</body>
+</html>

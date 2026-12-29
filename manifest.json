@@ -1,0 +1,16 @@
+{
+  "name": "SolarMatrix Pro - سولار ماتريكس برو",
+  "short_name": "SolarMatrix",
+  "description": "المرجع الهندسي الشامل لمهندسي وفنيي الطاقة الشمسية (يعمل أوفلاين)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#e65100",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
